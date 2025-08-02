@@ -1,0 +1,8 @@
+version:  v1
+plugins:
+  - name: go
+    out: gen/go
+    opt: paths=source_relative 
+  - name: ruby
+    out: gen/ruby
+    opt: paths=source_relative

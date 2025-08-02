@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package user.v1;
+
+option go_package = "github.com/ialekseychuk/grpc_tes/gen/go/user/v1;userpb";
+
+message User {
+    string uuid = 1;
+    string fullname = 2;
+    int64 birth_year = 3;
+    optional uint32 salary = 4;
+    repeated  Adress addresses = 5;
+}
+
+message Adress {
+    string city = 1;
+    string street = 2;
+    string house = 3;
+    string apartment = 4;
+}
