@@ -2,19 +2,27 @@ syntax = "proto3";
 
 package user.v1;
 
-option go_package = "github.com/ialekseychuk/grpc_tes/gen/go/user/v1;userpb";
+option go_package = "github.com/ialekseychuk/grpc_test/gen/go/user/v1;userpb";
 
 message User {
-    string uuid = 1;
-    string fullname = 2;
-    int64 birth_year = 3;
-    optional uint32 salary = 4;
-    repeated  Adress addresses = 5;
+  option deprecated = true;
+  string uuid = 1;
+  string fullname = 2;
+  int64 birth_year = 3;
+  optional uint32 salary = 4 [deprecated = true];
+  repeated Adress addresses = 5;
+  MaritalStatus marital_status = 6;
 }
 
 message Adress {
-    string city = 1;
-    string street = 2;
-    string house = 3;
-    string apartment = 4;
+  string city = 1;
+  string street = 2;
+  string house = 3;
+  string apartment = 4;
+}
+
+enum MaritalStatus {
+  MARITAL_STATUS_UNSPECIFIED = 0;
+  MARITAL_STATUS_SINGLE = 1;
+  MARITAL_STATUS_MARRIED = 2;
 }

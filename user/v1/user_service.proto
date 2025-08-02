@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package user.v1;
+
+import "user/v1/user.proto";
+
+option go_package = "github.com/ialekseychuk/grpc_test/gen/go/user/v1;userpb";
+
+service UserService {
+  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+}
+
+message GetUserRequest {
+  string uuid = 1;
+}
+
+message GetUserResponse {
+  User user = 1;
+}

@@ -5,7 +5,7 @@
 require 'google/protobuf'
 
 
-descriptor_data = "\n\x12user/v1/user.proto\x12\x07user.v1\"\xac\x01\n\x04User\x12\x12\n\x04uuid\x18\x01 \x01(\tR\x04uuid\x12\x1a\n\x08\x66ullname\x18\x02 \x01(\tR\x08\x66ullname\x12\x1d\n\nbirth_year\x18\x03 \x01(\x03R\tbirthYear\x12\x1b\n\x06salary\x18\x04 \x01(\rH\x00R\x06salary\x88\x01\x01\x12-\n\taddresses\x18\x05 \x03(\x0b\x32\x0f.user.v1.AdressR\taddressesB\t\n\x07_salary\"h\n\x06\x41\x64ress\x12\x12\n\x04\x63ity\x18\x01 \x01(\tR\x04\x63ity\x12\x16\n\x06street\x18\x02 \x01(\tR\x06street\x12\x14\n\x05house\x18\x03 \x01(\tR\x05house\x12\x1c\n\tapartment\x18\x04 \x01(\tR\tapartmentB8Z6github.com/ialekseychuk/grpc_tes/gen/go/user/v1;userpbb\x06proto3"
+descriptor_data = "\n\x12user/v1/user.proto\x12\x07user.v1\"\xf3\x01\n\x04User\x12\x12\n\x04uuid\x18\x01 \x01(\tR\x04uuid\x12\x1a\n\x08\x66ullname\x18\x02 \x01(\tR\x08\x66ullname\x12\x1d\n\nbirth_year\x18\x03 \x01(\x03R\tbirthYear\x12\x1f\n\x06salary\x18\x04 \x01(\rB\x02\x18\x01H\x00R\x06salary\x88\x01\x01\x12-\n\taddresses\x18\x05 \x03(\x0b\x32\x0f.user.v1.AdressR\taddresses\x12=\n\x0emarital_status\x18\x06 \x01(\x0e\x32\x16.user.v1.MaritalStatusR\rmaritalStatus:\x02\x18\x01\x42\t\n\x07_salary\"h\n\x06\x41\x64ress\x12\x12\n\x04\x63ity\x18\x01 \x01(\tR\x04\x63ity\x12\x16\n\x06street\x18\x02 \x01(\tR\x06street\x12\x14\n\x05house\x18\x03 \x01(\tR\x05house\x12\x1c\n\tapartment\x18\x04 \x01(\tR\tapartment*f\n\rMaritalStatus\x12\x1e\n\x1aMARITAL_STATUS_UNSPECIFIED\x10\x00\x12\x19\n\x15MARITAL_STATUS_SINGLE\x10\x01\x12\x1a\n\x16MARITAL_STATUS_MARRIED\x10\x02\x42\x38Z6github.com/ialekseychuk/grpc_test/gen/go/user/v1;userpbb\x06proto3"
 
 pool = Google::Protobuf::DescriptorPool.generated_pool
 pool.add_serialized_file(descriptor_data)
@@ -14,5 +14,6 @@ module User
   module V1
     User = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("user.v1.User").msgclass
     Adress = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("user.v1.Adress").msgclass
+    MaritalStatus = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("user.v1.MaritalStatus").enummodule
   end
 end

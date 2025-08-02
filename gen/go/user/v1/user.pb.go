@@ -7,11 +7,12 @@
 package userpb
 
 import (
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
+
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -21,13 +22,65 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type MaritalStatus int32
+
+const (
+	MaritalStatus_MARITAL_STATUS_UNSPECIFIED MaritalStatus = 0
+	MaritalStatus_MARITAL_STATUS_SINGLE      MaritalStatus = 1
+	MaritalStatus_MARITAL_STATUS_MARRIED     MaritalStatus = 2
+)
+
+// Enum value maps for MaritalStatus.
+var (
+	MaritalStatus_name = map[int32]string{
+		0: "MARITAL_STATUS_UNSPECIFIED",
+		1: "MARITAL_STATUS_SINGLE",
+		2: "MARITAL_STATUS_MARRIED",
+	}
+	MaritalStatus_value = map[string]int32{
+		"MARITAL_STATUS_UNSPECIFIED": 0,
+		"MARITAL_STATUS_SINGLE":      1,
+		"MARITAL_STATUS_MARRIED":     2,
+	}
+)
+
+func (x MaritalStatus) Enum() *MaritalStatus {
+	p := new(MaritalStatus)
+	*p = x
+	return p
+}
+
+func (x MaritalStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MaritalStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_user_v1_user_proto_enumTypes[0].Descriptor()
+}
+
+func (MaritalStatus) Type() protoreflect.EnumType {
+	return &file_user_v1_user_proto_enumTypes[0]
+}
+
+func (x MaritalStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MaritalStatus.Descriptor instead.
+func (MaritalStatus) EnumDescriptor() ([]byte, []int) {
+	return file_user_v1_user_proto_rawDescGZIP(), []int{0}
+}
+
+// Deprecated: Marked as deprecated in user/v1/user.proto.
 type User struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Uuid          string                 `protobuf:"bytes,1,opt,name=uuid,proto3" json:"uuid,omitempty"`
-	Fullname      string                 `protobuf:"bytes,2,opt,name=fullname,proto3" json:"fullname,omitempty"`
-	BirthYear     int64                  `protobuf:"varint,3,opt,name=birth_year,json=birthYear,proto3" json:"birth_year,omitempty"`
-	Salary        *uint32                `protobuf:"varint,4,opt,name=salary,proto3,oneof" json:"salary,omitempty"`
-	Addresses     []*Adress              `protobuf:"bytes,5,rep,name=addresses,proto3" json:"addresses,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Uuid      string                 `protobuf:"bytes,1,opt,name=uuid,proto3" json:"uuid,omitempty"`
+	Fullname  string                 `protobuf:"bytes,2,opt,name=fullname,proto3" json:"fullname,omitempty"`
+	BirthYear int64                  `protobuf:"varint,3,opt,name=birth_year,json=birthYear,proto3" json:"birth_year,omitempty"`
+	// Deprecated: Marked as deprecated in user/v1/user.proto.
+	Salary        *uint32       `protobuf:"varint,4,opt,name=salary,proto3,oneof" json:"salary,omitempty"`
+	Addresses     []*Adress     `protobuf:"bytes,5,rep,name=addresses,proto3" json:"addresses,omitempty"`
+	MaritalStatus MaritalStatus `protobuf:"varint,6,opt,name=marital_status,json=maritalStatus,proto3,enum=user.v1.MaritalStatus" json:"marital_status,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -83,6 +136,7 @@ func (x *User) GetBirthYear() int64 {
 	return 0
 }
 
+// Deprecated: Marked as deprecated in user/v1/user.proto.
 func (x *User) GetSalary() uint32 {
 	if x != nil && x.Salary != nil {
 		return *x.Salary
@@ -95,6 +149,13 @@ func (x *User) GetAddresses() []*Adress {
 		return x.Addresses
 	}
 	return nil
+}
+
+func (x *User) GetMaritalStatus() MaritalStatus {
+	if x != nil {
+		return x.MaritalStatus
+	}
+	return MaritalStatus_MARITAL_STATUS_UNSPECIFIED
 }
 
 type Adress struct {
@@ -169,20 +230,25 @@ var File_user_v1_user_proto protoreflect.FileDescriptor
 
 const file_user_v1_user_proto_rawDesc = "" +
 	"\n" +
-	"\x12user/v1/user.proto\x12\auser.v1\"\xac\x01\n" +
+	"\x12user/v1/user.proto\x12\auser.v1\"\xf3\x01\n" +
 	"\x04User\x12\x12\n" +
 	"\x04uuid\x18\x01 \x01(\tR\x04uuid\x12\x1a\n" +
 	"\bfullname\x18\x02 \x01(\tR\bfullname\x12\x1d\n" +
 	"\n" +
-	"birth_year\x18\x03 \x01(\x03R\tbirthYear\x12\x1b\n" +
-	"\x06salary\x18\x04 \x01(\rH\x00R\x06salary\x88\x01\x01\x12-\n" +
-	"\taddresses\x18\x05 \x03(\v2\x0f.user.v1.AdressR\taddressesB\t\n" +
+	"birth_year\x18\x03 \x01(\x03R\tbirthYear\x12\x1f\n" +
+	"\x06salary\x18\x04 \x01(\rB\x02\x18\x01H\x00R\x06salary\x88\x01\x01\x12-\n" +
+	"\taddresses\x18\x05 \x03(\v2\x0f.user.v1.AdressR\taddresses\x12=\n" +
+	"\x0emarital_status\x18\x06 \x01(\x0e2\x16.user.v1.MaritalStatusR\rmaritalStatus:\x02\x18\x01B\t\n" +
 	"\a_salary\"h\n" +
 	"\x06Adress\x12\x12\n" +
 	"\x04city\x18\x01 \x01(\tR\x04city\x12\x16\n" +
 	"\x06street\x18\x02 \x01(\tR\x06street\x12\x14\n" +
 	"\x05house\x18\x03 \x01(\tR\x05house\x12\x1c\n" +
-	"\tapartment\x18\x04 \x01(\tR\tapartmentB8Z6github.com/ialekseychuk/grpc_tes/gen/go/user/v1;userpbb\x06proto3"
+	"\tapartment\x18\x04 \x01(\tR\tapartment*f\n" +
+	"\rMaritalStatus\x12\x1e\n" +
+	"\x1aMARITAL_STATUS_UNSPECIFIED\x10\x00\x12\x19\n" +
+	"\x15MARITAL_STATUS_SINGLE\x10\x01\x12\x1a\n" +
+	"\x16MARITAL_STATUS_MARRIED\x10\x02B8Z6github.com/ialekseychuk/grpc_test/gen/go/user/v1;userpbb\x06proto3"
 
 var (
 	file_user_v1_user_proto_rawDescOnce sync.Once
@@ -196,18 +262,21 @@ func file_user_v1_user_proto_rawDescGZIP() []byte {
 	return file_user_v1_user_proto_rawDescData
 }
 
+var file_user_v1_user_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_user_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_user_v1_user_proto_goTypes = []any{
-	(*User)(nil),   // 0: user.v1.User
-	(*Adress)(nil), // 1: user.v1.Adress
+	(MaritalStatus)(0), // 0: user.v1.MaritalStatus
+	(*User)(nil),       // 1: user.v1.User
+	(*Adress)(nil),     // 2: user.v1.Adress
 }
 var file_user_v1_user_proto_depIdxs = []int32{
-	1, // 0: user.v1.User.addresses:type_name -> user.v1.Adress
-	1, // [1:1] is the sub-list for method output_type
-	1, // [1:1] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	2, // 0: user.v1.User.addresses:type_name -> user.v1.Adress
+	0, // 1: user.v1.User.marital_status:type_name -> user.v1.MaritalStatus
+	2, // [2:2] is the sub-list for method output_type
+	2, // [2:2] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_user_v1_user_proto_init() }
@@ -221,13 +290,14 @@ func file_user_v1_user_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_user_v1_user_proto_rawDesc), len(file_user_v1_user_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_user_v1_user_proto_goTypes,
 		DependencyIndexes: file_user_v1_user_proto_depIdxs,
+		EnumInfos:         file_user_v1_user_proto_enumTypes,
 		MessageInfos:      file_user_v1_user_proto_msgTypes,
 	}.Build()
 	File_user_v1_user_proto = out.File
